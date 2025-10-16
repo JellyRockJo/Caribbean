@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Caribbean Island Are You?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .question {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .question.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .question-number {
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05em;
+        }
+        
+        .option:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        #result {
+            display: none;
+            text-align: center;
+        }
+        
+        #result.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .result-island {
+            font-size: 2.5em;
+            color: #667eea;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .result-description {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .restart-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .emoji {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏝️ Which Caribbean Island Are You? 🏝️</h1>
+        <p class="subtitle">Discover your perfect island match this winter</p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+        
+        <div id="quiz">
+            <div class="question active" data-question="1">
+                <div class="question-number">Question 1 of 8</div>
+                <h2>What's your ideal holiday pace?</h2>
+                <div class="options">
+                    <div class="option" data-answer="relaxed">Pure relaxation with spa days and beach lounging</div>
+                    <div class="option" data-answer="balanced">A mix of lazy mornings and afternoon adventures</div>
+                    <div class="option" data-answer="active">Action-packed with hiking, diving and exploring</div>
+                    <div class="option" data-answer="cultural">Immersed in history, music and local culture</div>
+                </div>
+            </div>
+            
+            <div class="question" data-question="2">
+                <div class="question-number">Question 2 of 8</div>
+                <h2>Pick your perfect beach vibe</h2>
+                <div class="options">
+                    <div class="option" data-answer="luxe">Pristine white sand with premium resorts nearby</div>
+                    <div class="option" data-answer="wild">Rugged, windswept and dramatically beautiful</div>
+                    <div class="option" data-answer="secluded">Hidden coves reached by boat or hiking</div>
+                    <div class="option" data-answer="social">Lively beach bars with music and crowds</div>
+                </div>
+            </div>
+            
+            <div class="question" data-question="3">
+                <div class="question-number">Question 3 of 8</div>
+                <h2>What excites you most underwater?</h2>
+                <div class="options">
+                    <div class="option" data-answer="marine">Swimming with turtles and rays</div>
+                    <div class="option" data-answer="diving">World-class diving and shipwrecks</div>
+                    <div class="option" data-answer="magic">Bioluminescent waters and unusual experiences</div>
+                    <div class="option" data-answer="snorkel">Easy snorkelling straight from the beach</div>
+                </div>
+            </div>
+            
+            <div class="question" data-question="4">
+                <div class="question-number">Question 4 of 8</div>
+                <h2>Your ideal evening involves...</h2>
+                <div class="options">
+                    <div class="option" data-answer="dining">Candlelit dinner at a cliff-top restaurant</div>
+                    <div class="option" data-answer="music">Live music, dancing and local nightlife</div>
+                    <div class="option" data-answer="cocktails">Sunset cocktails in a hammock</div>
+                    <div class="option" data-answer="culture">Wandering cobblestone streets and historic plazas</div>
+                </div>
+            </div>
+            
+            <div class="question" data-question="5">
+                <div class="question-number">Question 5 of 8</div>
+                <h2>What type of accommodation appeals to you?</h2>
+                <div class="options">
+                    <div class="option" data-answer="luxury">Over-water bungalows or ultra-luxe resorts</div>
+                    <div class="option" data-answer="boutique">Intimate boutique hotels with character</div>
+                    <div class="option" data-answer="allinclusive">All-inclusive with everything sorted</div>
+                    <div class="option" data-answer="unique">Private island or exclusive hideaway</div>
+                </div>
+            </div>
+            
+            <div class="question" data-question="6">
+                <div class="question-number">Question 6 of 8</div>
+                <h2>How do you feel about crowds?</h2>
+                <div class="options">
+                    <div class="option" data-answer="avoid">Give me total seclusion, please</div>
+                    <div class="option" data-answer="balance">A mix of quiet spots and sociable areas</div>
+                    <div class="option" data-answer="embrace">I love a buzzing atmosphere</div>
+                    <div class="option" data-answer="authentic">Friendly locals and authentic vibes over tourists</div>
+                </div>
+            </div>
+            
+            <div class="question" data-question="7">
+                <div class="question-number">Question 7 of 8</div>
+                <h2>What landscape speaks to your soul?</h2>
+                <div class="options">
+                    <div class="option" data-answer="dramatic">Volcanic peaks and lush rainforests</div>
+                    <div class="option" data-answer="desert">Arid beauty with cacti and unusual terrain</div>
+                    <div class="option" data-answer="tropical">Classic Caribbean palms and turquoise waters</div>
+                    <div class="option" data-answer="colonial">Historic towns with cobblestones and colour</div>
+                </div>
+            </div>
+            
+            <div class="question" data-question="8">
+                <div class="question-number">Question 8 of 8</div>
+                <h2>Finally, what's your holiday essential?</h2>
+                <div class="options">
+                    <div class="option" data-answer="food">Incredible food and rum tasting</div>
+                    <div class="option" data-answer="adventure">Adrenaline and new experiences</div>
+                    <div class="option" data-answer="romance">Privacy and endless romance</div>
+                    <div class="option" data-answer="variety">A bit of everything in one trip</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="result">
+            <div class="emoji" id="resultEmoji"></div>
+            <div class="result-island" id="resultIsland"></div>
+            <div class="result-description" id="resultDescription"></div>
+            <button class="restart-btn" onclick="restartQuiz()">Take the Quiz Again</button>
+        </div>
+    </div>
+    
+    <script>
+        const answers = {};
+        let currentQuestion = 1;
+        const totalQuestions = 8;
+        
+        const islands = {
+            'st-lucia': {
+                name: 'St Lucia',
+                emoji: '🌋',
+                description: 'You\'re the Caribbean\'s romance capital! With your dramatic Pitons, lush rainforests and variety of experiences, you offer the perfect blend of natural beauty and adventure. You\'re made for couples who want it all: snorkelling coral reefs, hiking to waterfalls, and champagne cruises at sunset. The legendary Jade Mountain Resort with its open-wall sanctuaries and infinity pools captures your essence perfectly.'
+            },
+            'grenada': {
+                name: 'Grenada',
+                emoji: '🌶️',
+                description: 'You\'re the Spice Island! Unspoilt, authentic and wonderfully romantic, you\'re perfect for those seeking a more intimate Caribbean experience. Your Grand Anse Beach, underwater sculpture park and cascading waterfalls make you special. You\'re small enough to feel welcoming but packed with character, from nutmeg plantations to spectacular diving spots.'
+            },
+            'jamaica': {
+                name: 'Jamaica',
+                emoji: '🎵',
+                description: 'You\'ve got rhythm in your soul! Vibrant, soulful and full of energy, you\'re all about the perfect balance: lazy beach days, adventurous waterfall hikes, and buzzing nightlife. Your reggae music, jerk flavours and legendary sunsets create an atmosphere that\'s impossible to resist. You\'re for couples who want romance with a beat.'
+            },
+            'barbados': {
+                name: 'Barbados',
+                emoji: '✨',
+                description: 'You\'re chic island living personified! With your many personalities, from the swanky Platinum Coast to the wild windswept east, you offer something for everyone. Your food and drink scene is legendary, from Mount Gay rum to The Cliff restaurant. You\'re sophisticated yet fun, perfect for couples who appreciate the finer things alongside authentic local experiences.'
+            },
+            'aruba': {
+                name: 'Aruba',
+                emoji: '☀️',
+                description: 'You\'re the sunshine guarantee! Below the hurricane belt with year-round perfect weather, you combine long powdery beaches with unusual desert landscapes. Your Dutch flavours, world-class diving and unique Arikok National Park make you special. You\'re ideal for couples who want reliable weather, watersports galore and something a bit different.'
+            },
+            'antigua': {
+                name: 'Antigua',
+                emoji: '🏖️',
+                description: 'You\'re the 365-beach wonder! With a different beach for every day of the year, you\'re a water lover\'s paradise. Your sailing culture, colonial charm at Nelson\'s Dockyard, and the legendary Shirley Heights sunset parties make you irresistible. You balance history with natural beauty, offering both boutique privacy and social vibes.'
+            },
+            'turks-caicos': {
+                name: 'Turks & Caicos',
+                emoji: '🐠',
+                description: 'You\'re the screensaver dream! Your Grace Bay Beach and crystal-clear waters are legendary. Sitting on one of the world\'s largest coral reef systems, you\'re a diver\'s paradise where beginners can snorkel straight from the beach. You\'re all about that perfect balance of barefoot luxury and underwater adventures.'
+            },
+            'bahamas': {
+                name: 'The Bahamas',
+                emoji: '🏝️',
+                description: 'You\'re the ultimate island-hopping playground! With over 700 islands and cays, you offer incredible variety from Nassau\'s nightlife to swimming pigs on Big Major Cay. Your powder-pink beaches on Harbour Island and world-class diving make you special. You\'re perfect for couples who want options and the freedom to explore.'
+            },
+            'cuba': {
+                name: 'Cuba',
+                emoji: '🚗',
+                description: 'You\'re retro romance on wheels! With your vintage American cars, salsa clubs and pastel colonial towns, you\'re utterly unique. History lives in your streets, from Havana\'s Malecón to Trinidad\'s cobblestones. You\'re for couples seeking culture, music, authentic experiences and mojitos that taste like holiday memories.'
+            },
+            'st-vincent-grenadines': {
+                name: 'St Vincent & the Grenadines',
+                emoji: '⛵',
+                description: 'You\'re the yacht lover\'s secret! Relatively unknown but incredibly charismatic, you combine volcanic drama with postcard-perfect sailing country. Your Tobago Cays are idyllic for snorkelling with turtles, whilst Mustique offers celebrity-level glamour. You\'re perfect for couples craving authentic island life, seclusion and slow romance.'
+            },
+            'puerto-rico': {
+                name: 'Puerto Rico',
+                emoji: '🌿',
+                description: 'You blend urban culture with wild nature perfectly! From Old San Juan\'s blue cobblestones to El Yunque\'s rainforest hikes and bioluminescent bays, you offer incredible variety. Your hundreds of beaches range from city-beach vibes to remote turtle havens. You\'re ideal for couples who want it all without choosing.'
+            },
+            'cayman': {
+                name: 'Grand Cayman',
+                emoji: '🌊',
+                description: 'You\'re all about what lies beneath! From Stingray City\'s magical encounters to bioluminescent bays and world-class wall dives, your underwater world is spectacular. Your Seven Mile Beach offers premium resort luxury, whilst Rum Point provides tranquil escape. You\'re perfect for couples who live for marine adventures.'
+            },
+            'cruise': {
+                name: 'A Caribbean Cruise',
+                emoji: '🚢',
+                description: 'You can\'t pick just one, and why should you? You\'re the ultimate sampler, wanting to experience multiple islands in one glorious trip. From St Lucia to Grand Cayman, from Barbados to exclusive private islands, you want variety, convenience and the luxury of a floating hotel. You\'re perfect for couples who want the whole Caribbean, not just one slice of paradise.'
+            }
+        };
+        
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.closest('.question');
+                const questionNum = parseInt(question.dataset.question);
+                const answer = this.dataset.answer;
+                
+                answers[questionNum] = answer;
+                
+                if (questionNum < totalQuestions) {
+                    question.classList.remove('active');
+                    const nextQuestion = document.querySelector(`[data-question="${questionNum + 1}"]`);
+                    nextQuestion.classList.add('active');
+                    currentQuestion = questionNum + 1;
+                    updateProgress();
+                } else {
+                    showResult();
+                }
+            });
+        });
+        
+        function updateProgress() {
+            const progress = (currentQuestion / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        function showResult() {
+            document.getElementById('progressBar').style.width = '100%';
+            
+            const scores = {
+                'st-lucia': 0,
+                'grenada': 0,
+                'jamaica': 0,
+                'barbados': 0,
+                'aruba': 0,
+                'antigua': 0,
+                'turks-caicos': 0,
+                'bahamas': 0,
+                'cuba': 0,
+                'st-vincent-grenadines': 0,
+                'puerto-rico': 0,
+                'cayman': 0,
+                'cruise': 0
+            };
+            
+            // Q1: Holiday pace
+            if (answers[1] === 'relaxed') {
+                scores['turks-caicos'] += 3;
+                scores['grenada'] += 2;
+                scores['aruba'] += 2;
+            } else if (answers[1] === 'balanced') {
+                scores['st-lucia'] += 3;
+                scores['barbados'] += 2;
+                scores['antigua'] += 2;
+            } else if (answers[1] === 'active') {
+                scores['puerto-rico'] += 3;
+                scores['aruba'] += 2;
+                scores['antigua'] += 2;
+            } else if (answers[1] === 'cultural') {
+                scores['cuba'] += 3;
+                scores['jamaica'] += 2;
+            }
+            
+            // Q2: Beach vibe
+            if (answers[2] === 'luxe') {
+                scores['turks-caicos'] += 3;
+                scores['barbados'] += 2;
+                scores['bahamas'] += 2;
+            } else if (answers[2] === 'wild') {
+                scores['barbados'] += 2;
+                scores['st-vincent-grenadines'] += 2;
+            } else if (answers[2] === 'secluded') {
+                scores['st-vincent-grenadines'] += 3;
+                scores['grenada'] += 2;
+            } else if (answers[2] === 'social') {
+                scores['jamaica'] += 3;
+                scores['antigua'] += 2;
+            }
+            
+            // Q3: Underwater
+            if (answers[3] === 'marine') {
+                scores['cayman'] += 3;
+                scores['grenada'] += 2;
+            } else if (answers[3] === 'diving') {
+                scores['turks-caicos'] += 3;
+                scores['cayman'] += 2;
+            } else if (answers[3] === 'magic') {
+                scores['cayman'] += 3;
+                scores['puerto-rico'] += 2;
+            } else if (answers[3] === 'snorkel') {
+                scores['st-lucia'] += 2;
+                scores['antigua'] += 2;
+            }
+            
+            // Q4: Evening activities
+            if (answers[4] === 'dining') {
+                scores['barbados'] += 3;
+                scores['st-lucia'] += 2;
+            } else if (answers[4] === 'music') {
+                scores['jamaica'] += 3;
+                scores['cuba'] += 3;
+            } else if (answers[4] === 'cocktails') {
+                scores['grenada'] += 2;
+                scores['aruba'] += 2;
+            } else if (answers[4] === 'culture') {
+                scores['cuba'] += 3;
+                scores['puerto-rico'] += 2;
+            }
+            
+            // Q5: Accommodation
+            if (answers[5] === 'luxury') {
+                scores['st-lucia'] += 3;
+                scores['bahamas'] += 2;
+            } else if (answers[5] === 'boutique') {
+                scores['barbados'] += 2;
+                scores['antigua'] += 2;
+            } else if (answers[5] === 'allinclusive') {
+                scores['jamaica'] += 3;
+                scores['grenada'] += 2;
+            } else if (answers[5] === 'unique') {
+                scores['st-vincent-grenadines'] += 3;
+                scores['turks-caicos'] += 2;
+            }
+            
+            // Q6: Crowds
+            if (answers[6] === 'avoid') {
+                scores['st-vincent-grenadines'] += 3;
+                scores['grenada'] += 2;
+            } else if (answers[6] === 'balance') {
+                scores['st-lucia'] += 2;
+                scores['barbados'] += 2;
+            } else if (answers[6] === 'embrace') {
+                scores['jamaica'] += 2;
+                scores['puerto-rico'] += 2;
+            } else if (answers[6] === 'authentic') {
+                scores['grenada'] += 3;
+                scores['cuba'] += 2;
+            }
+            
+            // Q7: Landscape
+            if (answers[7] === 'dramatic') {
+                scores['st-lucia'] += 3;
+                scores['st-vincent-grenadines'] += 2;
+            } else if (answers[7] === 'desert') {
+                scores['aruba'] += 3;
+            } else if (answers[7] === 'tropical') {
+                scores['turks-caicos'] += 2;
+                scores['antigua'] += 2;
+                scores['grenada'] += 2;
+            } else if (answers[7] === 'colonial') {
+                scores['cuba'] += 3;
+                scores['puerto-rico'] += 2;
+            }
+            
+            // Q8: Holiday essential
+            if (answers[8] === 'food') {
+                scores['barbados'] += 3;
+                scores['jamaica'] += 2;
+            } else if (answers[8] === 'adventure') {
+                scores['puerto-rico'] += 3;
+                scores['aruba'] += 2;
+            } else if (answers[8] === 'romance') {
+                scores['st-lucia'] += 3;
+                scores['st-vincent-grenadines'] += 2;
+            } else if (answers[8] === 'variety') {
+                scores['cruise'] += 5;
+                scores['bahamas'] += 2;
+                scores['puerto-rico'] += 2;
+            }
+            
+            let maxScore = 0;
+            let resultIsland = '';
+            
+            for (const [island, score] of Object.entries(scores)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    resultIsland = island;
+                }
+            }
+            
+            const result = islands[resultIsland];
+            
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('resultEmoji').textContent = result.emoji;
+            document.getElementById('resultIsland').textContent = result.name;
+            document.getElementById('resultDescription').textContent = result.description;
+            document.getElementById('result').classList.add('active');
+        }
+        
+        function restartQuiz() {
+            Object.keys(answers).forEach(key => delete answers[key]);
+            currentQuestion = 1;
+            
+            document.querySelectorAll('.question').forEach(q => q.classList.remove('active'));
+            document.querySelector('[data-question="1"]').classList.add('active');
+            
+            document.getElementById('result').classList.remove('active');
+            document.getElementById('quiz').style.display = 'block';
+            document.getElementById('progressBar').style.width = '0%';
+        }
+    </script>
+</body>
+</html>
